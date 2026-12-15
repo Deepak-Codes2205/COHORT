@@ -13,8 +13,12 @@
   "dependencies": {
     "@langchain/core": "^1.1.48",
     "@langchain/mistralai": "^1.1.0",
+    "@langchain/tavily": "^1.2.0",
+    "cheerio": "^1.2.0",
     "dotenv": "^17.4.2",
     "langchain": "^1.4.2",
+    "mathjs": "^15.2.0",
+    "mongoose": "^9.11.2",
     "nodemailer": "^8.0.8",
     "zod": "^4.4.3"
   }

@@ -2,37 +2,28 @@ import "dotenv/config"
 //Used to read line from the terminal
 import readline from "readline/promises";
 
-
 import { ChatMistralAI } from "@langchain/mistralai";     // Used to create a chat model for MistralAI and to create human messages
 import { HumanMessage } from "@langchain/core/messages";  //import { HumanMessage } from "langchain";
 import { tool } from "@langchain/core/tools";
 import { createAgent } from "langchain";
 import * as z from "zod"
-import { sendEmail }from "./mail.service.js";
+import { sendEmail }from "./tools/mail.service.js";
 
 
-const emailTool = tool(
+// const emailTool = tool(
     
-    sendEmail,
-    {
-        name: "emailTool",
-        description: "Use this tool to send an email.",
-        schema: z.object({
-            to: z.string().describe("The email address of the recipient"),
-            subject: z.string().describe("The subject of the email"),
-            html: z.string().describe("The HTML content of the email")
-        })
-    }
-)
+//     sendEmail,
+//     {
+//         name: "emailTool",
+//         description: "Use this tool to send an email.",
+//         schema: z.object({
+//             to: z.string().describe("The email address of the recipient"),
+//             subject: z.string().describe("The subject of the email"),
+//             html: z.string().describe("The HTML content of the email")
+//         })
+//     }
+// )
 
-
-
-// this rl is used to read input from the terminal and output to the terminal, 
-// it is used to create a chat interface for the user to interact with the AI model.
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-});
 
 // This creates a new instance of the ChatMistralAI model, which is a chat-based AI model that can generate responses 
 // based on the input it receives.
@@ -40,6 +31,7 @@ const model = new ChatMistralAI({
     model: "mistral-small-latest",
     apiKey: process.env.MISTRAL_API_KEY
 })
+
 
 const agent = createAgent({
     model, 
@@ -62,13 +54,10 @@ while (true) {
     })
 
     messages.push(response.messages[response.messages.length - 1])
-     console.log(response)
+    console.log(response)
 
     //console.log(response.messages[response.messages.length - 1].text) :- Used to Print only the text response from the model, without any additional information or formatting.
      
     //console.log(`\x1b[34m[AI]\x1b[0m ${response.content}`)
 }
-
-
-
 rl.close()

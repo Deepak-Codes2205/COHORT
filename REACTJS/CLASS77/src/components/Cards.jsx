@@ -9,6 +9,7 @@ const Cards = (props) => {
   return (
     <div style={{backgroundColor:`rgb(${clr1},${clr2},${clr3})`}}className='cards'>
       <h2>{props.elem.name}</h2>
+      <h3>{props.elem.website}</h3>
     </div>
   )
 }
